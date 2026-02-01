@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio website" />
+  <title>Your Name — Portfolio</title>
+  <style>
+    :root{
+      --bg: #0b0d12;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --faint: rgba(255,255,255,.50);
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+
+      --a: #8b5cf6;
+      --b: #22c55e;
+      --c: #06b6d4;
+      --d: #f59e0b;
+      --e: #fb7185;
+      --focus: rgba(139,92,246,.35);
+
+      --max: 1120px;
+      --pad: 22px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+    }
+
+    /* Light theme (auto) */
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7f8fb;
+        --panel: rgba(10,16,30,.06);
+        --panel2: rgba(10,16,30,.10);
+        --text: rgba(10,16,30,.92);
+        --muted: rgba(10,16,30,.70);
+        --faint: rgba(10,16,30,.55);
+        --border: rgba(10,16,30,.12);
+        --shadow: 0 18px 50px rgba(10,16,30,.12);
+        --focus: rgba(139,92,246,.25);
+      }
+    }
+
+    /* Manual theme override via [data-theme] */
+    html[data-theme="dark"]{
+      --bg: #0b0d12;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --faint: rgba(255,255,255,.50);
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --focus: rgba(139,92,246,.35);
+    }
+    html[data-theme="light"]{
+      --bg:#f7f8fb;
+      --panel: rgba(10,16,30,.06);
+      --panel2: rgba(10,16,30,.10);
+      --text: rgba(10,16,30,.92);
+      --muted: rgba(10,16,30,.70);
+      --faint: rgba(10,16,30,.55);
+      --border: rgba(10,16,30,.12);
+      --shadow: 0 18px 50px rgba(10,16,30,.12);
+      --focus: rgba(139,92,246,.25);
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 15% 10%, rgba(139,92,246,.18), transparent 55%),
+                  radial-gradient(900px 700px at 85% 15%, rgba(6,182,212,.14), transparent 50%),
+                  radial-gradient(900px 900px at 60% 95%, rgba(34,197,94,.12), transparent 55%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ text-decoration:underline; text-underline-offset:3px; }
+    ::selection{ background: rgba(139,92,246,.35); }
+
+    .skip{
+      position:absolute; left:-999px; top:10px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      z-index:1000;
+    }
+    .skip:focus{ left: 12px; outline: 3px solid var(--focus); }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    /* Top nav */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .navInner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap: 10px;
+      min-width: 190px;
+    }
+    .logo{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background:
+        radial-gradient(12px 12px at 30% 35%, rgba(255,255,255,.22), transparent 60%),
+        conic-gradient(from 180deg, var(--a), var(--c), var(--b), var(--e), var(--a));
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    }
+    .brandText{
+      line-height:1.1;
+    }
+    .brandText strong{
+      display:block; font-weight: 750; letter-spacing: -0.02em;
+    }
+    .brandText span{
+      display:block; font-size: 12px; color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .navLinks{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 70%, transparent);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      font-size: 14px;
+      color: var(--muted);
+      user-select:none;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      background: color-mix(in srgb, var(--panel2) 70%, transparent);
+      border-color: color-mix(in srgb, var(--border) 70%, var(--a));
+      text-decoration:none;
+    }
+    .pill:focus-visible{
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .pill.primary{
+      color: var(--text);
+      border-color: color-mix(in srgb, var(--a) 55%, var(--border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--a) 25%, transparent), color-mix(in srgb, var(--c) 18%, transparent));
+    }
+
+    .icon{
+      width: 16px; height: 16px;
+      display:inline-block;
+      vertical-align: -2px;
+    }
+    .mono{ font-family: var(--mono); }
+
+    /* Mobile nav toggle */
+    .hamburger{ display:none; }
+    .menu{
+      display:none;
+      border-top: 1px solid var(--border);
+      padding: 12px 0 14px;
+    }
+    .menu .navLinks{
+      justify-content:flex-start;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px){
+      .navInner{ padding: 12px 0; }
+      .navLinks.desktop{ display:none; }
+      .hamburger{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        width: 44px; height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--panel) 70%, transparent);
+      }
+      .hamburger:hover{ background: color-mix(in srgb, var(--panel2) 70%, transparent); cursor:pointer; }
+      .hamburger:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+      .menu{ display:block; }
+      .menu[hidden]{ display:none; }
+    }
+
+    /* Hero */
+    header.hero{
+      padding: 52px 0 24px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 85%, transparent);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardInner{ padding: 22px; }
+
+    .kicker{
+      display:inline-flex;
+      gap: 10px;
+      align-items:center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel2) 65%, transparent);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    .dot{
+      width: 8px; height: 8px; border-radius: 99px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), transparent 55%),
+                  linear-gradient(135deg, var(--a), var(--c));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--a) 20%, transparent);
+    }
+
+    h1{
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+    .lead{
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .ctaRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 16px;
+      align-items:center;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      height: 100%;
+    }
+    @media (max-width: 980px){
+      .stats{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px){
+      .stats{ grid-template-columns: 1fr; }
+    }
+    .stat{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 85%, transparent);
+      min-height: 118px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .stat strong{
+      font-size: 14px;
+      letter-spacing:-0.01em;
+    }
+    .stat p{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .tagRow{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .tag{
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel2) 55%, transparent);
+      padding: 7px 10px;
+      border-radius: 999px;
+      user-select:none;
+    }
+
+    /* Sections */
+    section{
+      padding: 34px 0;
+    }
+    .sectionHeader{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    h2{
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .sectionHeader p{
+      margin:0;
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Projects grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .project{
+      grid-column: span 6;
+      border-radius: var(--radius2);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 80%, transparent);
+      overflow:hidden;
+      min-height: 220px;
+      display:flex;
+      flex-direction:column;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .project:hover{
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--border) 70%, var(--a));
+      background: color-mix(in srgb, var(--panel2) 55%, transparent);
+    }
+    .project:focus-within{
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .project .thumb{
+      height: 140px;
+      background:
+        radial-gradient(120px 80px at 30% 35%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(135deg, color-mix(in srgb, var(--a) 55%, transparent), color-mix(in srgb, var(--c) 45%, transparent));
+      border-bottom: 1px solid var(--border);
+      position:relative;
+    }
+    .thumb::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(600px 260px at 80% -20%, rgba(255,255,255,.10), transparent 55%),
+        radial-gradient(380px 220px at -10% 80%, rgba(255,255,255,.08), transparent 60%);
+      pointer-events:none;
+    }
+    .project .content{
+      padding: 16px 16px 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+      flex:1;
+    }
+    .project h3{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .project .desc{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .meta{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+      margin-top:auto;
+    }
+
+    .project.wide{ grid-column: span 12; min-height: 240px; }
+    .project.wide .thumb{ height: 170px; }
+    @media (max-width: 900px){
+      .project{ grid-column: span 12; }
+    }
+
+    /* About / Skills */
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+    }
+    @media (max-width: 980px){ .twoCol{ grid-template-columns: 1fr; } }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .item{
+      display:flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 80%, transparent);
+    }
+    .bullet{
+      width: 10px; height: 10px; border-radius: 99px;
+      margin-top: 5px;
+      background: linear-gradient(135deg, var(--b), var(--c));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent);
+      flex: 0 0 auto;
+    }
+    .item strong{ display:block; font-size: 14px; }
+    .item span{ display:block; font-size: 13px; color: var(--muted); margin-top: 2px; line-height:1.45; }
+
+    /* Contact */
+    form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    form .full{ grid-column: 1 / -1; }
+    label{ display:block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input, textarea{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 85%, transparent);
+      padding: 12px 12px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      outline:none;
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus{ border-color: color-mix(in srgb, var(--border) 60%, var(--a)); box-shadow: 0 0 0 4px var(--focus); }
+    .formRow{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .note{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    @media (max-width: 720px){
+      form{ grid-template-columns: 1fr; }
+    }
+
+    footer{
+      padding: 26px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footerInner{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 12px;
+      align-items:center;
+      justify-content:space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap">
+      <div class="navInner">
+        <a class="brand" href="#top" aria-label="Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brandText">
+            <strong>Your Name</strong>
+            <span>Design • UX/UI • Branding</span>
+          </div>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="navLinks desktop" role="navigation">
+          <a class="pill" href="#projects">Projects</a>
+          <a class="pill" href="#about">About</a>
+          <a class="pill" href="#contact">Contact</a>
+          <button class="pill" id="themeBtn" type="button" aria-label="Toggle theme">
+            <span class="icon" aria-hidden="true">
+              <!-- moon/sun icon (inline svg) -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+              </svg>
+            </span>
+            Theme
+          </button>
+          <a class="pill primary" href="#contact" id="ctaTop">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 8V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v1"/>
+                <path d="M3 8l9 6 9-6"/>
+                <path d="M3 8v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8"/>
+              </svg>
+            </span>
+            Let’s work
+          </a>
+        </div>
+
+        <!-- Mobile toggle -->
+        <button class="hamburger" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="menu" id="mobileMenu" hidden>
+        <div class="navLinks">
+          <a class="pill" href="#projects">Projects</a>
+          <a class="pill" href="#about">About</a>
+          <a class="pill" href="#contact">Contact</a>
+          <button class="pill" id="themeBtnMobile" type="button" aria-label="Toggle theme">Theme</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="card">
+          <div class="cardInner">
+            <div class="kicker"><span class="dot" aria-hidden="true"></span>Available for freelance • 2026</div>
+            <h1>
+              I design clean, emotional digital experiences — and the brand systems around them.
+            </h1>
+            <p class="lead">
+              I’m a visual designer focused on product UI, branding, and storytelling. I like turning complex ideas into
+              simple, confident interfaces and identities.
+            </p>
+
+            <div class="ctaRow">
+              <a class="pill primary" href="#projects">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 7h16M4 12h10M4 17h16"/>
+                  </svg>
+                </span>
+                View projects
+              </a>
+              <a class="pill" href="#contact">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 8V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v1"/>
+                    <path d="M3 8l9 6 9-6"/>
+                    <path d="M3 8v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8"/>
+                  </svg>
+                </span>
+                Contact
+              </a>
+              <a class="pill" href="#" id="resumeBtn" download="YourName_Resume.pdf" title="Replace # with your resume file">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3v12"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M5 21h14"/>
+                  </svg>
+                </span>
+                Download CV
+              </a>
+            </div>
+
+            <div class="tagRow" aria-label="Skills">
+              <span class="tag">Figma</span>
+              <span class="tag">UX/UI</span>
+              <span class="tag">Design systems</span>
+              <span class="tag">Branding</span>
+              <span class="tag">Prototyping</span>
+              <span class="tag mono">HTML/CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="Highlights">
+          <div class="stat">
+            <strong>Focus</strong>
+            <p>Product UI, branding, visual storytelling, and motion-ready layouts.</p>
+            <div class="tagRow" style="margin-top:10px">
+              <span class="tag">Clarity</span><span class="tag">Emotion</span><span class="tag">Precision</span>
+            </div>
+          </div>
+          <div class="stat">
+            <strong>Approach</strong>
+            <p>Research → structure → wireframes → high-fidelity design → handoff.</p>
+            <div class="tagRow" style="margin-top:10px">
+              <span class="tag">User-centered</span><span class="tag">Iterative</span>
+            </div>
+          </div>
+          <div class="stat">
+            <strong>Tools</strong>
+            <p>Figma, Adobe CC, Notion, prototyping tools, and lightweight front-end.</p>
+            <div class="tagRow" style="margin-top:10px">
+              <span class="tag mono">Components</span><span class="tag mono">Tokens</span>
+            </div>
+          </div>
+          <div class="stat">
+            <strong>Now</strong>
+            <p>Open to internships / freelance. Based in your city (edit this line).</p>
+            <div class="tagRow" style="margin-top:10px">
+              <span class="tag">Remote</span><span class="tag">On-site</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="projects">
+      <div class="wrap">
+        <div class="sectionHeader">
+          <div>
+            <h2>Selected Projects</h2>
+            <p>Replace the placeholders with your real work. Each card can link to a case study, Figma prototype, or PDF.</p>
+          </div>
+          <a class="pill" href="#" id="viewAllBtn" title="Optional: link to a full projects page">
+            View all →
+          </a>
+        </div>
+
+        <div class="grid">
+          <article class="project wide">
+            <div class="thumb" style="background:
+              radial-gradient(120px 80px at 30% 35%, rgba(255,255,255,.18), transparent 55%),
+              linear-gradient(135deg, color-mix(in srgb, var(--c) 60%, transparent), color-mix(in srgb, var(--a) 50%, transparent));">
+            </div>
+            <div class="content">
+              <h3>Project One — Product Landing Page</h3>
+              <p class="desc">A responsive landing page concept focused on trust, clarity, and conversion. Includes components + design system tokens.</p>
+              <div class="meta">
+                <span class="tag">UX/UI</span>
+                <span class="tag">Design system</span>
+                <span class="tag mono">Figma</span>
+                <a class="pill" style="padding:7px 10px; font-size:12px" href="#" target="_blank" rel="noreferrer">Case study</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" style="background:
+              radial-gradient(120px 80px at 30% 35%, rgba(255,255,255,.18), transparent 55%),
+              linear-gradient(135deg, color-mix(in srgb, var(--b) 55%, transparent), color-mix(in srgb, var(--d) 45%, transparent));">
+            </div>
+            <div class="content">
+              <h3>Project Two — Brand Identity</h3>
+              <p class="desc">Logo, typography, color system, and social templates built for a modern lifestyle brand.</p>
+              <div class="meta">
+                <span class="tag">Branding</span>
+                <span class="tag">Guidelines</span>
+                <a class="pill" style="padding:7px 10px; font-size:12px" href="#" target="_blank" rel="noreferrer">View</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" style="background:
+              radial-gradient(120px 80px at 30% 35%, rgba(255,255,255,.18), transparent 55%),
+              linear-gradient(135deg, color-mix(in srgb, var(--e) 50%, transparent), color-mix(in srgb, var(--c) 40%, transparent));">
+            </div>
+            <div class="content">
+              <h3>Project Three — Interactive Poster</h3>
+              <p class="desc">A visual experiment where motion reveals meaning over time. Designed for digital screens and print variations.</p>
+              <div class="meta">
+                <span class="tag">Visual</span>
+                <span class="tag">Motion-ready</span>
+                <span class="tag mono">p5.js</span>
+                <a class="pill" style="padding:7px 10px; font-size:12px" href="#" target="_blank" rel="noreferrer">Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" style="background:
+              radial-gradient(120px 80px at 30% 35%, rgba(255,255,255,.18), transparent 55%),
+              linear-gradient(135deg, color-mix(in srgb, var(--d) 55%, transparent), color-mix(in srgb, var(--a) 45%, transparent));">
+            </div>
+            <div class="content">
+              <h3>Project Four — App Flow</h3>
+              <p class="desc">User flow + onboarding screens with a focus on calm interaction patterns and strong hierarchy.</p>
+              <div class="meta">
+                <span class="tag">UX</span>
+                <span class="tag">User flow</span>
+                <span class="tag mono">Prototype</span>
+                <a class="pill" style="padding:7px 10px; font-size:12px" href="#" target="_blank" rel="noreferrer">Figma</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="sectionHeader">
+          <div>
+            <h2>About</h2>
+            <p>Short, real, and specific is best. Swap this text for your actual story and what you want to be hired for.</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="card">
+            <div class="cardInner">
+              <h3 style="margin:0 0 10px; letter-spacing:-0.02em;">A bit about me</h3>
+              <p class="lead" style="max-width:none">
+                I’m a designer who cares about making things feel simple, intentional, and human.
+                I enjoy projects where I can combine a strong concept with clean UI details and a clear system.
+              </p>
+              <div class="tagRow" style="margin-top:14px">
+                <span class="tag">Product design</span>
+                <span class="tag">Visual systems</span>
+                <span class="tag">Research & concept</span>
+                <span class="tag">Typography</span>
+              </div>
+
+              <div class="list" style="margin-top:16px">
+                <div class="item">
+                  <span class="bullet" aria-hidden="true"></span>
+                  <div>
+                    <strong>What I do</strong>
+                    <span>UX/UI, component libraries, branding, layouts for web & mobile, and crisp handoff.</span>
+                  </div>
+                </div>
+                <div class="item">
+                  <span class="bullet" aria-hidden="true" style="background:linear-gradient(135deg,var(--a),var(--e)); box-shadow:0 0 0 4px color-mix(in srgb, var(--a) 20%, transparent);"></span>
+                  <div>
+                    <strong>What I’m looking for</strong>
+                    <span>Internship / junior roles or freelance projects where design quality and storytelling matter.</span>
+                  </div>
+                </div>
+                <div class="item">
+                  <span class="bullet" aria-hidden="true" style="background:linear-gradient(135deg,var(--c),var(--b)); box-shadow:0 0 0 4px color-mix(in srgb, var(--b) 18%, transparent);"></span>
+                  <div>
+                    <strong>Fun detail</strong>
+                    <span>Add something personal that still feels professional (e.g., “I’m obsessed with grids + coffee walks”).</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card">
+            <div class="cardInner">
+              <h3 style="margin:0 0 10px; letter-spacing:-0.02em;">Skills</h3>
+
+              <div class="list">
+                <div class="item">
+                  <span class="bullet" aria-hidden="true"></span>
+                  <div>
+                    <strong>UX</strong>
+                    <span>User flows, wireframes, IA, onboarding, microcopy.</span>
+                  </div>
+                </div>
+                <div class="item">
+                  <span class="bullet" aria-hidden="true" style="background:linear-gradient(135deg,var(--a),var(--c));"></span>
+                  <div>
+                    <strong>UI</strong>
+                    <span>Visual hierarchy, components, tokens, accessibility basics.</span>
+                  </div>
+                </div>
+                <div class="item">
+                  <span class="bullet" aria-hidden="true" style="background:linear-gradient(135deg,var(--d),var(--e));"></span>
+                  <div>
+                    <strong>Brand</strong>
+                    <span>Identity systems, typography, templates, style guides.</span>
+                  </div>
+                </div>
+                <div class="item">
+                  <span class="bullet" aria-hidden="true" style="background:linear-gradient(135deg,var(--b),var(--d));"></span>
+                  <div>
+                    <strong>Tech</strong>
+                    <span class="mono">HTML • CSS • basic JS</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+                <h3 style="margin:0 0 8px; font-size:14px; letter-spacing:-0.01em;">Links</h3>
+                <div class="tagRow">
+                  <a class="pill" style="padding:9px 10px; font-size:13px" href="#" target="_blank" rel="noreferrer">Behance</a>
+                  <a class="pill" style="padding:9px 10px; font-size:13px" href="#" target="_blank" rel="noreferrer">Dribbble</a>
+                  <a class="pill" style="padding:9px 10px; font-size:13px" href="#" target="_blank" rel="noreferrer">GitHub</a>
+                  <a class="pill" style="padding:9px 10px; font-size:13px" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+                </div>
+                <p class="note" style="margin:10px 0 0;">Tip: replace “#” links with your real URLs.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="sectionHeader">
+          <div>
+            <h2>Contact</h2>
+            <p>This form uses your email client (no server needed). It opens a pre-filled email you can send.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardInner">
+            <form id="contactForm">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="name" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="name@email.com" required />
+              </div>
+              <div class="full">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" placeholder="Project inquiry / internship / hello" />
+              </div>
+              <div class="full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell me what you’re building and what you need."></textarea>
+              </div>
+
+              <div class="full formRow">
+                <button class="pill primary" type="submit">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 2 11 13"/>
+                      <path d="M22 2 15 22 11 13 2 9 22 2Z"/>
+                    </svg>
+                  </span>
+                  Send email
+                </button>
+                <div class="note">
+                  Or email me directly:
+                  <span class="mono" id="emailText">yourname@email.com</span>
+                  <button class="pill" type="button" id="copyBtn" style="padding:8px 10px; font-size:12px; margin-left:8px;">Copy</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <p class="note" style="margin-top:12px;">
+          Want a super clean version (no gradients, more “Swiss”)? Tell me and I’ll restyle it.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footerInner">
+        <div>© <span id="year"></span> Your Name</div>
+        <div class="mono">Built as a single <span style="opacity:.8">index.html</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll (respect reduced motion)
+    (function(){
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReduced) {
+        document.documentElement.style.scrollBehavior = "smooth";
+      }
+    })();
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        mobileMenu.hidden = isOpen;
+      });
+
+      // Close menu after clicking a link
+      mobileMenu.addEventListener("click", (e) => {
+        const target = e.target;
+        if (target && target.tagName === "A") {
+          menuBtn.setAttribute("aria-expanded", "false");
+          mobileMenu.hidden = true;
+        }
+      });
+    }
+
+    // Theme toggle with localStorage
+    const root = document.documentElement;
+    const THEME_KEY = "portfolio_theme";
+
+    function setTheme(next){
+      if (!next) {
+        root.removeAttribute("data-theme");
+        localStorage.removeItem(THEME_KEY);
+        return;
+      }
+      root.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+    }
+
+    function toggleTheme(){
+      const current = root.getAttribute("data-theme");
+      if (current === "dark") setTheme("light");
+      else if (current === "light") setTheme("dark");
+      else {
+        // if not set, invert system preference
+        const systemIsDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        setTheme(systemIsDark ? "light" : "dark");
+      }
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+
+    const themeBtn = document.getElementById("themeBtn");
+    const themeBtnMobile = document.getElementById("themeBtnMobile");
+    [themeBtn, themeBtnMobile].forEach(btn => btn && btn.addEventListener("click", toggleTheme));
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Contact form -> mailto
+    const emailTo = "yourname@email.com"; // <— change this to your real email
+    const emailText = document.getElementById("emailText");
+    if (emailText) emailText.textContent = emailTo;
+
+    const form = document.getElementById("contactForm");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim() || "Portfolio inquiry";
+        const message = document.getElementById("message").value.trim();
+
+        const bodyLines = [
+          `Hi,`,
+          ``,
+          message ? message : `(Write your message here)`,
+          ``,
+          `—`,
+          `From: ${name}`,
+          `Email: ${email}`
+        ];
+
+        const mailto =
+          `mailto:${encodeURIComponent(emailTo)}?` +
+          `subject=${encodeURIComponent(subject)}&` +
+          `body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+        window.location.href = mailto;
+      });
+    }
+
+    // Copy email
+    const copyBtn = document.getElementById("copyBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try{
+          await navigator.clipboard.writeText(emailTo);
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = prev), 900);
+        } catch(e){
+          alert("Copy failed. You can manually copy: " + emailTo);
+        }
+      });
+    }
+
+    // Small safety: prevent resume download if not set
+    const resumeBtn = document.getElementById("resumeBtn");
+    if (resumeBtn) {
+      resumeBtn.addEventListener("click", (e) => {
+        if (resumeBtn.getAttribute("href") === "#") {
+          e.preventDefault();
+          alert("Add your resume file link first (replace the # in the HTML).");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
